@@ -56,8 +56,8 @@ static double sample(uint32_t s) {
  return out;
 }
 #ifdef _WIN32
-static const char *errors[] = {"ERROR: Reality stopped responding", "WARNING: Too much floatbeat", "Fatal exception: rhythm overflow", "System message: please remain calm", "ERROR: Reinstall floatbeat.sys"};
-static const char *jokes[] = {"That button was decorative.", "Nice try. The error remains.", "ERROR: You clicked optimism.", "The computer has considered your request.", "Fix postponed indefinitely."};
+static const char *errors[] = {"ERROR: System32 was not found. Reboot to apply changes. 0x5F71E", "WARNING: '%SYSTEMROOT%' doesn't have the expected arguments", "Fatal exception: RAM and Swap space are running out, please reboot to free space", "System message: notepad.exe is not found on system", "ERROR: The system is missing a critical driver (hal.dll), please reinstall windows to fix this error"};
+static const char *jokes[] = {"!!! System Status critical !!!", "sshd has CRASHED.", "ERROR: The driver for your GPU is gone", "The computer is going to shutdown in 10 minutes", "Windows Update postponed after reboot"};
 #define POPUPS 4
 static HWND popups[POPUPS];
 static double popup_progress[POPUPS];
@@ -167,7 +167,7 @@ static void move_explorer(void){if(!explorer_window||!IsWindow(explorer_window))
 static void close_explorer(void){if(explorer_window&&IsWindow(explorer_window))PostMessageA(explorer_window,WM_CLOSE,0,0);explorer_window=0;}
 int main(int argc,char**argv){
  uint32_t sec=DEFAULT_SECONDS;if(argc>1)sec=(uint32_t)strtoul(argv[1],0,10);if(!sec)return 1;
- if(MessageBoxA(0,"WARNING: This program contains flashing lights, rapid screen effects, and audio. It also opens and moves an Explorer window. Choose OK only if you understand and want to continue.","AndroidTrollware warning",MB_OKCANCEL|MB_ICONWARNING|MB_SYSTEMMODAL)!=IDOK)return 0;
+ if(MessageBoxA(0,"WARNING: This program contains flashing lights, rapid screen effects, and audio. It also opens and moves an Explorer window. Choose OK only if you understand and want to continue. If you wish you exit early, hold CTRL+ALT+P for 3 seconds to exit.","AndroidTrollware warning",MB_OKCANCEL|MB_ICONWARNING|MB_SYSTEMMODAL)!=IDOK)return 0;
  CoInitialize(0);
  WAVEFORMATEX fmt={WAVE_FORMAT_IEEE_FLOAT,1,SAMPLE_RATE,SAMPLE_RATE*4,4,32,0};HWAVEOUT dev;
  if(waveOutOpen(&dev,WAVE_MAPPER,&fmt,0,0,CALLBACK_NULL)!=MMSYSERR_NOERROR){fprintf(stderr,"Could not open audio device\\n");return 1;}
