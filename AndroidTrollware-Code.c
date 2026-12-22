@@ -167,7 +167,7 @@ static void move_explorer(void){if(!explorer_window||!IsWindow(explorer_window))
 static void close_explorer(void){if(explorer_window&&IsWindow(explorer_window))PostMessageA(explorer_window,WM_CLOSE,0,0);explorer_window=0;}
 int main(int argc,char**argv){
  uint32_t sec=DEFAULT_SECONDS;if(argc>1)sec=(uint32_t)strtoul(argv[1],0,10);if(!sec)return 1;
- if(MessageBoxA(0,"WARNING: This program contains flashing lights, rapid screen effects, and audio. It also opens and moves an Explorer window. Choose OK only if you understand and want to continue. If you wish you exit early, hold CTRL+ALT+P for 3 seconds to exit.","AndroidTrollware warning",MB_OKCANCEL|MB_ICONWARNING|MB_SYSTEMMODAL)!=IDOK)return 0;
+ if(MessageBoxA(0,"WARNING: This program contains flashing lights, rapid screen effects, and audio. It also opens and moves an Explorer window. Choose OK only if you understand and want to continue. If you wish you exit early, hold CTRL+ALT+P for 3 seconds to exit. Made by Patryk55o for DUW <3","AndroidTrollware warning",MB_OKCANCEL|MB_ICONWARNING|MB_SYSTEMMODAL)!=IDOK)return 0;
  CoInitialize(0);
  WAVEFORMATEX fmt={WAVE_FORMAT_IEEE_FLOAT,1,SAMPLE_RATE,SAMPLE_RATE*4,4,32,0};HWAVEOUT dev;
  if(waveOutOpen(&dev,WAVE_MAPPER,&fmt,0,0,CALLBACK_NULL)!=MMSYSERR_NOERROR){fprintf(stderr,"Could not open audio device\\n");return 1;}
