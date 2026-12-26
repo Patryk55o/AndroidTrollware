@@ -58,3 +58,25 @@ gcc -O2 -std=c99 -mwindows \
 ```
 
 Keep `icon.ico` beside `floatbeat.rc` when running `windres`. The resulting `AndroidSetup.exe` can be run from Windows Explorer.
+
+# Building a 32-bit Windows executable
+
+On Debian/Ubuntu, install the 32-bit MinGW-w64 compiler:
+
+```bash
+sudo apt update
+sudo apt install gcc-mingw-w64-i686
+```
+
+Then build with the i686 tools:
+
+```bash
+i686-w64-mingw32-windres floatbeat.rc -O coff -o floatbeat32_res.o
+
+i686-w64-mingw32-gcc -O2 -std=c99 -mwindows \
+  AndroidTrollware-Code.c floatbeat32_res.o \
+  -o AndroidSetup32.exe \
+  -lwinmm -lgdi32 -lshell32 -lole32 -loleaut32 -lm
+```
+
+This produces a 32-bit PE executable for 32-bit Windows systems. Only the compiler target changes from `x86_64-w64-mingw32` to `i686-w64-mingw32`.
