@@ -30,7 +30,8 @@ Build the main executable:
 ```bash
 x86_64-w64-mingw32-gcc -O2 -std=c99 -mwindows \
   AndroidTrollware-Code.c floatbeat_res.o \
-  -o AndroidSetup.exe -lwinmm -lgdi32 -lshell32 -lole32 -loleaut32 -lm
+  -o AndroidSetup.exe -static -static-libgcc -static-libstdc++ \
+  -lwinmm -lgdi32 -lshell32 -lole32 -loleaut32 -lm
 ```
 
 The executable displays a safety warning and requires confirmation before starting. It plays the floatbeat, opens and moves one Explorer window during the GDI phases, and applies flashing screen effects. Keep `icon.ico` beside `floatbeat.rc` when building the resource file.
@@ -53,7 +54,7 @@ windres floatbeat.rc -O coff -o floatbeat_res.o
 
 gcc -O2 -std=c99 -mwindows \
   AndroidTrollware-Code.c floatbeat_res.o \
-  -o AndroidSetup.exe \
+  -o AndroidSetup.exe -static -static-libgcc -static-libstdc++ \
   -lwinmm -lgdi32 -lshell32 -lole32 -loleaut32 -lm
 ```
 
@@ -75,7 +76,7 @@ i686-w64-mingw32-windres floatbeat.rc -O coff -o floatbeat32_res.o
 
 i686-w64-mingw32-gcc -O2 -std=c99 -mwindows \
   AndroidTrollware-Code.c floatbeat32_res.o \
-  -o AndroidSetup32.exe \
+  -o AndroidSetup32.exe -static -static-libgcc -static-libstdc++ \
   -lwinmm -lgdi32 -lshell32 -lole32 -loleaut32 -lm
 ```
 
